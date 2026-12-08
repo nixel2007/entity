@@ -77,6 +77,6 @@ jobs:
       run: sonar-scanner
         -Dsonar.host.url=https://sonar.openbsl.ru
         -Dsonar.pullrequest.key=${{ github.event.pull_request.number }}
-        -Dsonar.pullrequest.branch=${{ github.event.pull_request.head.ref }}
-        -Dsonar.pullrequest.base=${{ github.event.pull_request.base.ref }}
+        -Dsonar.pullrequest.branch=${GITHUB_HEAD_REF}
+        -Dsonar.pullrequest.base=${GITHUB_BASE_REF}
         -Dsonar.scm.revision=${{ github.event.pull_request.head.sha }}
